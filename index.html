@@ -2119,8 +2119,17 @@ function meubleDroitTwin(item){
   if(!gCat || !dCat) return null;
   return dCat.items[gCat.items.indexOf(item)] || null;
 }
+/* 2 portes latérales coulissantes : serrures à poser sur les 2 portes -> prix spécifiques */
+const SERRURE_PRIX_2PLC = {
+  'Serrure MUL-T-LOCK': 1590,
+  'Serrure boule EVO Saturn': 625,
+  'Serrure MERONI UFO PLUS': 975
+};
 function priceFor(item){
   if(item.fixedPrice != null) return item.fixedPrice;
+  if(state.dims && String(state.dims.plc) === '2' && SERRURE_PRIX_2PLC[item.name] != null){
+    return SERRURE_PRIX_2PLC[item.name];
+  }
   if(item.group === 'meuble-gauche' && meubleGaucheAlignee()){
     const twin = meubleDroitTwin(item);
     if(twin) return priceFor(twin);
