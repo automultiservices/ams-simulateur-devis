@@ -2220,7 +2220,19 @@ function goTo(view){
   document.getElementById('view-'+view).classList.add('show');
   renderProgress(view);
   if(view === 'contact'){
+    const cNom = document.getElementById('cNom');
     const cSociete = document.getElementById('cSociete');
+    // Mémorisation sur l'appareil : Nom Prénom + Société
+    try {
+      if(cNom && !cNom.value) cNom.value = localStorage.getItem('ams_cNom') || '';
+      if(cSociete && !cSociete.value) cSociete.value = localStorage.getItem('ams_cSociete') || '';
+      [[cNom,'ams_cNom'],[cSociete,'ams_cSociete']].forEach(([el,k])=>{
+        if(el && !el.dataset.memo){
+          el.dataset.memo = '1';
+          el.addEventListener('input', ()=>{ try { localStorage.setItem(k, el.value.trim()); } catch(e){} });
+        }
+      });
+    } catch(e){}
     if(cSociete && !cSociete.value && session && session.account) cSociete.value = session.account.id;
     renderPriceModeUI();
     renderContactRecap();
